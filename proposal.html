@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Just One Question 💖</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+        overflow: hidden;
+    }
+
+    .card {
+        background: white;
+        width: 90%;
+        max-width: 420px;
+        padding: 25px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        z-index: 2;
+    }
+
+    h1 {
+        color: #e63946;
+        font-size: 26px;
+    }
+
+    p {
+        font-size: 16px;
+        color: #444;
+        line-height: 1.5;
+    }
+
+    h2 {
+        color: #ff4d6d;
+        margin: 20px 0;
+    }
+
+    button {
+        padding: 12px 22px;
+        font-size: 16px;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        margin: 8px;
+    }
+
+    .yes {
+        background: #ff4d6d;
+        color: white;
+    }
+
+    .ofcourse {
+        background: #ffd166;
+        color: #333;
+    }
+
+    .no {
+        background: #adb5bd;
+        color: white;
+        position: absolute;
+    }
+
+    .message {
+        margin-top: 15px;
+        color: #e63946;
+        display: none;
+        font-size: 15px;
+    }
+
+    .start-btn {
+        background: #ff4d6d;
+        color: white;
+        margin-bottom: 15px;
+    }
+
+    /* Floating hearts */
+    .heart {
+        position: absolute;
+        color: rgba(255,255,255,0.8);
+        font-size: 20px;
+        animation: float 6s linear infinite;
+    }
+
+    @keyframes float {
+        0% {
+            transform: translateY(100vh);
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(-10vh);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+    <source src="aa_leke_chalu_tujhe.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+    <button class="start-btn" onclick="startLove()">Tap to start 💕</button>
+
+    <h1>Hey HER_NAME_HERE 💖</h1>
+
+    <p>
+        I’ve been holding this feeling for a while now.  
+        Every time I think of you, my heart feels lighter  
+        and my smile comes naturally.
+    </p>
+
+    <h2>Will you be mine? 💌</h2>
+
+    <div style="position: relative; height: 130px;">
+        <button class="yes" onclick="alert('You just made my heart dance 💖')">
+            YES 😍
+        </button>
+
+        <button class="ofcourse" onclick="alert('I knew it 😌💞')">
+            Of course, no other option 😉
+        </button>
+
+        <button class="no" id="noBtn">
+            No 😅
+        </button>
+    </div>
+
+    <div class="message" id="cuteMsg">
+        Sorry cutie 😜 better luck next time 💕
+    </div>
+</div>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+    const msg = document.getElementById("cuteMsg");
+    const music = document.getElementById("music");
+
+    function moveButton() {
+        const x = Math.random() * 200;
+        const y = Math.random() * 100;
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+        msg.style.display = "block";
+    }
+
+    noBtn.addEventListener("mouseover", moveButton);
+    noBtn.addEventListener("click", moveButton);
+
+    function startLove() {
+        music.play();
+        createHearts();
+    }
+
+    function createHearts() {
+        setInterval(() => {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "💖";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = Math.random() * 20 + 15 + "px";
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }, 400);
+    }
+</script>
+
+</body>
+</html>
